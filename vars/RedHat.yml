@@ -1,0 +1,11 @@
+---
+# vars file for ans_example_function_role
+pkgs: 
+  - httpd
+  - httpd-tools 
+  - mod_ssl
+  - php
+  - mod_wsgi
+svcs:
+  - httpd
+  - httpds

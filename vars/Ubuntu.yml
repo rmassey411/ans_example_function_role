@@ -1,0 +1,12 @@
+---
+# vars file for ans_example_function_role
+pkgs: 
+  - apache2
+  - apache2-utils
+  - ssl-cert
+  - php
+  - libapache2-mod-php 
+  - libapache2-mod-wsgi-py3
+svcs:
+  - httpd
+  - httpds

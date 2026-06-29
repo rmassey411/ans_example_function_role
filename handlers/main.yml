@@ -1,2 +1,11 @@
 ---
 # handlers file for ans_example_function_role
+- name: Restart httpd
+  ansible.builtin.systemctl:
+    name: httpd
+    state: restarted
+
+- name: Restart apache2
+  ansible.builtin.systemctl:
+    name: apache2
+    state: restarted

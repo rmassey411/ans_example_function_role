@@ -1,0 +1,25 @@
+---
+# tasks file for ans_example_function_role
+- name: Ensure Apache and required packages are installed
+  ansible.builtin.dnf:
+    name: "{{ pkgs }}"
+    state: present
+    update_cache: true
+
+- name: Allow HTTP and HTTPS traffic through firewalld
+  ansible.posix.firewalld:
+    service: "{{ item }}"
+    permanent: true
+    state: enabled
+    immediate: true
+  with_items:
+    - "{{ svcs }}"
+  when: ansible_facts.services['firewalld.service'] is defined and ansible_facts.services['firewalld.service'].state == 'running'
+
+- name: Ensure httpd service is started and enabled
+  ansible.builtin.systemctl:
+    name: httpd
+    state: started
+    enabled: true
+  with_items:
+    - "{{ svcs }}"
